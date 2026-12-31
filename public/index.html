@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Файтер: рисуй заклинания</title>
+<meta name="claude:search" content="Браузерный файтер 1 на 1 с видом сбоку в стиле граффити. Игрок управляет героем (Искра или Кузнец), рисует заклинания мышкой или пальцем поверх боя, крадёт руны соперника и вплетает их в свои рисунки. Соперник: бот с четырьмя уровнями. Draw-to-cast fighting game demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#16a394">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;800;900&family=Rubik+Wet+Paint&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div class="pad" id="padl" aria-hidden="true">
+  <button data-k="left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button data-k="right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="pad" id="padr" aria-hidden="true">
+  <button data-k="dash">Рывок</button><button data-k="punch">Удар</button><button data-k="jump">Прыг</button>
+</div>
+<button id="bpause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+
+<main id="menu" class="over">
+  <h1>Файтер</h1>
+  <p class="lead">Рисуй заклинания прямо поверх боя. Чем в тебя попали, то твоё: вплетай чужие руны в свои рисунки.</p>
+  <div class="cols">
+    <section>
+      <div class="heroes">
+        <button data-hero="spark"><canvas width="380" height="350"></canvas><b>Искра</b><span>Быстрая. Щит отбивает заклинания назад, по своей линии можно бегать.</span></button>
+        <button data-hero="smith"><canvas width="380" height="350"></canvas><b>Кузнец</b><span>Тяжёлый. Рисунки железные: копьё, стена, балка на голову.</span></button>
+      </div>
+      <div class="levels" role="group" aria-label="Соперник">
+        <button data-level="dummy">Манекен</button><button data-level="easy">Лёгкий</button><button data-level="normal">Средний</button><button data-level="hard">Злой</button>
+      </div>
+      <button id="start" class="go">В бой</button>
+    </section>
+    <section class="how">
+      <ul>
+        <li><svg viewBox="0 0 48 48"><path d="M6 32L20 10l7 26L42 14"/></svg><div><b>Зигзаг</b>летит в соперника</div></li>
+        <li><svg viewBox="0 0 48 48"><path d="M16 6q24 18 0 36"/></svg><div><b>Дуга</b>щит там, где нарисовал</div></li>
+        <li><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/></svg><div><b>Круг</b>ловушка, оглушает</div></li>
+        <li><svg viewBox="0 0 48 48"><path d="M24 42V6"/></svg><div><b>Вертикаль</b>подброс снизу, тебя тоже поднимет</div></li>
+        <li><svg viewBox="0 0 48 48"><path d="M6 26L42 22"/></svg><div><b>Горизонталь</b>у Искры мостик, у Кузнеца балка</div></li>
+        <li><svg viewBox="0 0 48 48"><path d="M8 24h32"/><path class="x" d="M14 10l20 28"/></svg><div><b>Перечеркни</b>чужой рисунок, пока его ведут, и он сломается</div></li>
+      </ul>
+      <p class="keys"><span class="pc"><kbd>A</kbd><kbd>D</kbd> бег, <kbd>W</kbd> прыжок, <kbd>S</kbd> вниз, <kbd>Shift</kbd> рывок, <kbd>E</kbd> или клик удар, <kbd>Q</kbd> вплести руну, мышкой рисуешь</span><span class="mob">Кнопки по краям, рисуй пальцем по арене. Нажми на руну, чтобы вплести её.</span></p>
+    </section>
+  </div>
+</main>
+
+<div id="pause" class="over small" hidden>
+  <h2>Пауза</h2>
+  <button id="resume" class="go">Дальше</button><button id="mute">Звук: вкл</button><button class="tomenu">Меню</button>
+</div>
+<div id="over" class="over small" hidden>
+  <h2 id="result"></h2><p id="score"></p>
+  <button id="again" class="go">Ещё раз</button><button class="tomenu">Меню</button>
+</div>
+<div id="rotate">Поверни телефон боком, так удобнее</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
