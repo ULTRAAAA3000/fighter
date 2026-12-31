@@ -325,7 +325,7 @@ export function step(S, inputs) {
     S.held = inputs.map((inp, i) => merge(S.held?.[i], inp));
     return;
   }
-  if (S.held) { inputs = inputs.map((inp, i) => ({ ...merge(S.held[i], inp), pen: inp.pen, mx: inp.mx, down: inp.down })); S.held = null; }
+  if (S.held) { inputs = inputs.map((inp, i) => { const m = merge(S.held[i], inp); return { ...m, pen: inp.pen || m.pts.length > 0 }; }); S.held = null; }
   if (S.phase === 'intro') {
     if (S.phaseT > 1.5) { S.phase = 'fight'; S.ev.push({ k: 'go' }); }
     inputs = [noInput(), noInput()];
